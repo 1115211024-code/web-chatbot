@@ -4,7 +4,131 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini Chat 靜態聊天機器人</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 480px;
+      height: 90vh;
+      max-height: 700px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background-color: #4f46e5;
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .chat-header h1 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .chat-header p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: #f9fafb;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+      word-wrap: break-word;
+    }
+
+    .bot-message {
+      background-color: #e5e7eb;
+      color: #1f2937;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-message {
+      background-color: #4f46e5;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-input-area {
+      display: flex;
+      padding: 12px;
+      border-top: 1px solid #e5e7eb;
+      background-color: #ffffff;
+      gap: 8px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 20px;
+      outline: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input-area input:focus {
+      border-color: #4f46e5;
+    }
+
+    .chat-input-area button {
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 0 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .chat-input-area button:hover {
+      background-color: #4338ca;
+    }
+
+    @media (max-width: 500px) {
+      .chat-container {
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="chat-container">
@@ -31,6 +155,65 @@
     </form>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const chatForm = document.getElementById('chat-form');
+    const userInput = document.getElementById('user-input');
+    const chatBox = document.getElementById('chat-box');
+
+    // 你可以在這裡自由新增更多關鍵字與回覆！
+    function getBotReply(message) {
+      const msg = message.toLowerCase();
+
+      if (msg.includes('你好') || msg.includes('哈囉') || msg.includes('hi') || msg.includes('hello')) {
+        return '嗨！很高興見到你，今天過得怎麼樣？';
+      }
+      if (msg.includes('功能') || msg.includes('會什麼') || msg.includes('help')) {
+        return '我目前是一個純靜態的關鍵字機器人！你可以問我「時間」、「日期」、「笑話」，或者在程式碼裡教我更多話。';
+      }
+      if (msg.includes('時間') || msg.includes('幾點')) {
+        const now = new Date();
+        return `現在時間是：${now.toLocaleTimeString('zh-TW')}`;
+      }
+      if (msg.includes('日期') || msg.includes('幾號') || msg.includes('今天')) {
+        const now = new Date();
+        return `今天是：${now.toLocaleDateString('zh-TW')}`;
+      }
+      if (msg.includes('笑話')) {
+        const jokes = [
+          '為什麼程式設計師不喜歡戶外？因為裡面有太多 bug 了。',
+          '有一天，0 對 8 說：「你的腰帶繫太緊了吧！」',
+          '為什麼北極熊不吃企鵝？因為牠們住在不同半球，而且超市也沒賣。'
+        ];
+        return jokes[Math.floor(Math.random() * jokes.length)];
+      }
+      if (msg.includes('謝謝') || msg.includes('感謝')) {
+        return '不客氣！隨時歡迎來找我聊天。';
+      }
+
+      return '這句話我還在學習中！試著輸入「功能」看看我現在懂哪些詞彙吧。';
+    }
+
+    function appendMessage(text, className) {
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message', className);
+      msgDiv.textContent = text;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, 'user-message');
+      userInput.value = '';
+
+      setTimeout(() => {
+        const reply = getBotReply(text);
+        appendMessage(reply, 'bot-message');
+      }, 400);
+    });
+  </script>
 </body>
 </html>
