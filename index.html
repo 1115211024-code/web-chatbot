@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Chat 靜態聊天機器人</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <h1>🤖 Mini Chat</h1>
+      <p>純前端靜態聊天機器人</p>
+    </header>
+
+    <main class="chat-box" id="chat-box">
+      <div class="message bot-message">
+        哈囉！我是你的小幫手。你可以試著輸入「你好」、「功能」、「時間」或「笑話」來跟我聊天喔！
+      </div>
+    </main>
+
+    <form class="chat-input-area" id="chat-form">
+      <input 
+        type="text" 
+        id="user-input" 
+        placeholder="輸入訊息..." 
+        autocomplete="off" 
+        required
+      >
+      <button type="submit">發送</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
